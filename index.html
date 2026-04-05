@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Education & Promotion Quiz Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#0a0f1a;--bg2:#111827;--card:#1a2236;--card2:#1f2b42;--border:#2a3654;--fg:#e8edf5;--fg2:#94a3b8;--accent:#10b981;--accent2:#34d399;--accentBg:rgba(16,185,129,.1);--wrong:#ef4444;--wrongBg:rgba(239,68,68,.1);--warn:#f59e0b;--warnBg:rgba(245,158,11,.1);--skip:#6366f1;--skipBg:rgba(99,102,241,.1);--flag:#f97316;--flagBg:rgba(249,115,22,.1);--radius:12px;--radiusSm:8px;--shadow:0 4px 24px rgba(0,0,0,.4);--font:'Outfit',sans-serif;--font2:'Space Grotesk',sans-serif}
+[data-theme="ocean"]{--bg:#0a1628;--bg2:#0f2038;--card:#152a4a;--card2:#1a3258;--border:#1e3a5f;--accent:#06b6d4;--accent2:#22d3ee;--accentBg:rgba(6,182,212,.1)}
+[data-theme="sunset"]{--bg:#1a0a0a;--bg2:#2a1010;--card:#3a1818;--card2:#4a2020;--border:#5a2828;--accent:#f43f5e;--accent2:#fb7185;--accentBg:rgba(244,63,94,.1)}
+[data-theme="forest"]{--bg:#0a1a0f;--bg2:#0f2a18;--card:#153a22;--card2:#1a4a2c;--border:#1e5a34;--accent:#22c55e;--accent2:#4ade80;--accentBg:rgba(34,197,94,.1)}
+[data-theme="royal"]{--bg:#120a1e;--bg2:#1a102e;--card:#241842;--card2:#2e2058;--border:#3a2870;--accent:#a855f7;--accent2:#c084fc;--accentBg:rgba(168,85,247,.1)}
+[data-theme="light"]{--bg:#f1f5f9;--bg2:#e2e8f0;--card:#ffffff;--card2:#f8fafc;--border:#cbd5e1;--fg:#0f172a;--fg2:#475569;--shadow:0 4px 24px rgba(0,0,0,.08);--accentBg:rgba(16,185,129,.08);--wrongBg:rgba(239,68,68,.08);--warnBg:rgba(245,158,11,.08);--skipBg:rgba(99,102,241,.08);--flagBg:rgba(249,115,22,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.page{display:none;animation:fadeUp .5s ease}.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(0)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes confettiFall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes slideR{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border:none;border-radius:var(--radiusSm);font-family:var(--font);font-weight:600;font-size:.95rem;cursor:pointer;transition:all .25s;outline:none}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(16,185,129,.3)}
+.btn-secondary{background:var(--card2);color:var(--fg);border:1px solid var(--border)}.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:8px 14px;font-size:.82rem}
+.btn-icon{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radiusSm);background:var(--card2);color:var(--fg2);border:1px solid var(--border);cursor:pointer;transition:all .2s;font-size:.9rem}
+.btn-icon:hover{border-color:var(--accent);color:var(--accent);background:var(--accentBg)}
+.btn-icon.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.badge-accent{background:var(--accentBg);color:var(--accent)}.badge-warn{background:var(--warnBg);color:var(--warn)}.badge-wrong{background:var(--wrongBg);color:var(--wrong)}.badge-skip{background:var(--skipBg);color:var(--skip)}.badge-flag{background:var(--flagBg);color:var(--flag)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+select{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radiusSm);padding:10px 14px;color:var(--fg);font-family:var(--font);font-size:.9rem;outline:none;transition:border-color .2s;width:100%}
+select:focus{border-color:var(--accent)}
+.start-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden}
+.start-bg .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15;animation:float 8s ease-in-out infinite}
+.start-bg .orb:nth-child(1){width:400px;height:400px;background:var(--accent);top:-100px;left:-100px}
+.start-bg .orb:nth-child(2){width:300px;height:300px;background:var(--warn);bottom:-50px;right:-50px;animation-delay:-3s}
+.start-bg .orb:nth-child(3){width:250px;height:250px;background:var(--skip);top:50%;left:50%;animation-delay:-5s}
+.start-container{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:40px 20px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.start-title{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;text-align:center;line-height:1.15;margin-bottom:8px}
+.start-title span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.start-sub{color:var(--fg2);font-size:1.05rem;text-align:center;margin-bottom:36px;max-width:500px}
+.config-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:100%;margin-bottom:24px}
+.config-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:border-color .2s}
+.config-card:hover{border-color:var(--accent)}
+.config-label{font-size:.78rem;font-weight:600;color:var(--fg2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.emoji-row{display:flex;gap:8px;flex-wrap:wrap}
+.emoji-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:var(--radiusSm);border:2px solid var(--border);background:var(--bg2);cursor:pointer;font-size:1.1rem;transition:all .2s}
+.emoji-btn:hover,.emoji-btn.active{border-color:var(--accent);background:var(--accentBg);transform:scale(1.1)}
+.quiz-header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:10px 20px;backdrop-filter:blur(12px)}
+.quiz-header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.quiz-info{display:flex;align-items:center;gap:14px}
+.q-counter{font-family:var(--font2);font-weight:700;font-size:1.1rem;white-space:nowrap}
+.timer{font-family:var(--font2);font-weight:700;display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--radiusSm);background:var(--card2);border:1px solid var(--border);font-size:.95rem}
+.timer.big{font-size:1.6rem;padding:10px 20px}
+.timer.warning{color:var(--warn);border-color:var(--warn);animation:pulse 1s infinite}
+.timer.danger{color:var(--wrong);border-color:var(--wrong);animation:pulse .5s infinite}
+.quiz-actions{display:flex;align-items:center;gap:6px}
+.quiz-body{max-width:1400px;margin:0 auto;padding:20px;display:flex;gap:20px}
+.quiz-main{flex:1;min-width:0}
+.question-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.q-text{font-size:1.12rem;font-weight:500;line-height:1.7;margin-bottom:24px}
+.options-list{display:flex;flex-direction:column;gap:10px}
+.option-btn{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border-radius:var(--radiusSm);border:2px solid var(--border);background:var(--bg2);cursor:pointer;transition:all .25s;text-align:left;font-size:.97rem;line-height:1.5;width:100%;font-family:var(--font);color:var(--fg)}
+.option-btn:hover:not(.disabled){border-color:var(--accent);background:var(--accentBg)}
+.option-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt-letter{min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--card2);font-weight:700;font-size:.82rem;flex-shrink:0;transition:all .25s}
+.option-btn.correct{border-color:var(--accent);background:var(--accentBg);animation:pop .4s ease}
+.option-btn.correct .opt-letter{background:var(--accent);color:#fff}
+.option-btn.wrong{border-color:var(--wrong);background:var(--wrongBg);animation:shake .4s ease}
+.option-btn.wrong .opt-letter{background:var(--wrong);color:#fff}
+.option-btn.disabled{cursor:default;opacity:.6}
+.option-btn.disabled.correct,.option-btn.disabled.wrong{opacity:1}
+.rationale-box{margin-top:20px;padding:18px;border-radius:var(--radiusSm);background:var(--accentBg);border-left:4px solid var(--accent);font-size:.9rem;line-height:1.65;color:var(--fg2);animation:fadeUp .4s ease}
+.rationale-box strong{color:var(--accent)}
+.hint-box{margin-top:14px;padding:14px 18px;border-radius:var(--radiusSm);background:var(--warnBg);border-left:4px solid var(--warn);font-size:.88rem;line-height:1.6;color:var(--warn);animation:fadeUp .3s ease}
+.q-nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px;gap:12px;flex-wrap:wrap}
+.side-panel{width:320px;flex-shrink:0;position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto;transition:all .3s}
+.side-panel.collapsed{width:0;overflow:hidden;padding:0;margin:0;opacity:0}
+.side-panel .card{padding:16px}
+.panel-title{font-size:.82rem;font-weight:700;color:var(--fg2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.q-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.q-grid-btn{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;border:2px solid var(--border);background:var(--bg2);cursor:pointer;font-weight:700;font-size:.78rem;transition:all .2s;font-family:var(--font2);color:var(--fg2)}
+.q-grid-btn:hover{border-color:var(--accent);color:var(--accent)}
+.q-grid-btn.current{border-color:var(--accent);color:var(--accent);background:var(--accentBg)}
+.q-grid-btn.answered{background:var(--accent);color:#fff;border-color:var(--accent)}
+.q-grid-btn.flagged{border-color:var(--flag);background:var(--flagBg);color:var(--flag)}
+.q-grid-btn.skipped{border-color:var(--skip);background:var(--skipBg);color:var(--skip)}
+.q-grid-btn.wrong-q{background:var(--wrong);color:#fff;border-color:var(--wrong)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:.72rem;color:var(--fg2)}
+.legend-dot{width:12px;height:12px;border-radius:3px}
+.stats-row{display:flex;gap:10px;margin-top:14px}
+.stat-box{flex:1;text-align:center;padding:10px 6px;border-radius:var(--radiusSm);background:var(--bg2)}
+.stat-num{font-family:var(--font2);font-weight:800;font-size:1.3rem;color:var(--accent)}
+.stat-label{font-size:.68rem;color:var(--fg2);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.review-list{display:flex;flex-direction:column;gap:16px}
+.review-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .2s}
+.review-item:hover{border-color:var(--accent)}
+.review-q-header{padding:16px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .2s}
+.review-q-header:hover{background:var(--card2)}
+.review-q-num{min-width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;font-size:.8rem;font-family:var(--font2)}
+.review-q-text{flex:1;font-weight:500;font-size:.95rem}
+.review-q-chevron{transition:transform .3s;color:var(--fg2)}
+.review-item.open .review-q-body{display:block;animation:fadeUp .3s ease}
+.review-item.open .review-q-chevron{transform:rotate(180deg)}
+.review-q-body{padding:0 20px 20px;display:none}
+.review-opt{padding:10px 14px;border-radius:var(--radiusSm);margin-bottom:6px;font-size:.9rem;border:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.review-opt.correct{background:var(--accentBg);border-color:var(--accent);color:var(--accent)}
+.review-opt.wrong{background:var(--wrongBg);border-color:var(--wrong);color:var(--wrong)}
+.ro-letter{min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;font-size:.72rem;background:var(--card2);flex-shrink:0}
+.review-opt.correct .ro-letter{background:var(--accent);color:#fff}
+.review-opt.wrong .ro-letter{background:var(--wrong);color:#fff}
+#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.toast-container{position:fixed;top:20px;right:20px;z-index:9998;display:flex;flex-direction:column;gap:8px}
+.toast{padding:14px 20px;border-radius:var(--radiusSm);font-size:.9rem;font-weight:500;animation:slideR .3s ease;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;max-width:360px}
+.toast-success{background:var(--accent);color:#fff}.toast-error{background:var(--wrong);color:#fff}.toast-info{background:var(--skip);color:#fff}
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:9990;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.active{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:36px;max-width:500px;width:90%;box-shadow:var(--shadow);animation:pop .4s ease;text-align:center}
+.modal-icon{font-size:3rem;margin-bottom:12px}
+.modal h2{font-size:1.5rem;margin-bottom:8px}
+.modal p{color:var(--fg2);margin-bottom:24px;line-height:1.6}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.results-container{max-width:900px;margin:0 auto;padding:40px 20px}
+.results-hero{text-align:center;margin-bottom:40px}
+.results-score{font-size:clamp(3rem,8vw,5rem);font-weight:900;font-family:var(--font2);background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.results-label{color:var(--fg2);font-size:1.1rem;margin-bottom:20px}
+.results-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:32px}
+.results-stat{text-align:center;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.results-stat .num{font-family:var(--font2);font-weight:800;font-size:1.8rem}
+.results-stat .lbl{font-size:.78rem;color:var(--fg2);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+@media(max-width:900px){.side-panel{display:none}.side-panel.mobile-open{display:block;position:fixed;top:0;left:0;width:100%;height:100%;z-index:200;background:var(--bg);padding:20px;max-height:100%;overflow-y:auto}.quiz-body{padding:12px}.question-card{padding:20px}}
+@media(max-width:600px){.quiz-header-inner{flex-direction:column;align-items:stretch}.quiz-actions{justify-content:center;flex-wrap:wrap}.q-nav{flex-direction:column}.q-nav .btn{width:100%;justify-content:center}.config-grid{grid-template-columns:1fr}.start-title{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition-duration:0s!important}}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div class="toast-container" id="toastContainer"></div>
+<div class="modal-overlay" id="endModal"><div class="modal"><div class="modal-icon" id="modalIcon">&#9888;&#65039;</div><h2 id="modalTitle">End Exam?</h2><p id="modalText">You have unanswered questions.</p><div class="modal-actions"><button class="btn btn-secondary" onclick="closeEndModal()">Continue</button><button class="btn btn-primary" onclick="confirmEndExam()">End Now</button></div></div></div>
+<div class="page active" id="startPage">
+<div class="start-bg"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<div class="start-container">
+<div class="start-title">Health Education &<br><span>Promotion Quiz Hub</span></div>
+<p class="start-sub">250 curated MCQs across 5 lectures with instant feedback, rationales, hints, flags, and full customization.</p>
+<div class="config-grid">
+<div class="config-card"><div class="config-label"><i class="fas fa-book-open"></i> Lecture</div><select id="cfgLecture"><option value="all">All (250 Qs)</option><option value="0">L1: Overview</option><option value="1">L2: HP Practice</option><option value="2">L3: HE Practice</option><option value="3">L4: Determinants</option><option value="4">L5: Objectives</option></select></div>
+<div class="config-card"><div class="config-label"><i class="fas fa-layer-group"></i> Mode</div><select id="cfgMode"><option value="easy">Easy (hints+rationale)</option><option value="comprehensive">Comprehensive</option></select></div>
+<div class="config-card"><div class="config-label"><i class="fas fa-clock"></i> Timer</div><select id="cfgTimer"><option value="0">No Timer</option><option value="30">30 min</option><option value="60">60 min</option><option value="90">90 min</option><option value="120">120 min</option></select></div>
+<div class="config-card"><div class="config-label"><i class="fas fa-text-height"></i> Timer Size</div><select id="cfgTimerSize"><option value="small">Small</option><option value="big">Big Display</option></select></div>
+<div class="config-card"><div class="config-label"><i class="fas fa-shuffle"></i> Shuffle</div><select id="cfgShuffle"><option value="none">No Shuffle</option><option value="questions">Questions</option><option value="answers">Answers</option><option value="both">Both</option></select></div>
+<div class="config-card"><div class="config-label"><i class="fas fa-palette"></i> Theme</div><select id="cfgTheme"><option value="default">Emerald Dark</option><option value="ocean">Ocean Blue</option><option value="sunset">Sunset Red</option><option value="forest">Forest Green</option><option value="royal">Royal Purple</option><option value="light">Light Mode</option></select></div>
+<div class="config-card" style="grid-column:1/-1"><div class="config-label"><i class="fas fa-face-smile"></i> Celebration Emoji</div><div class="emoji-row" id="emojiRow"></div></div>
+</div>
+<button class="btn btn-primary" style="font-size:1.1rem;padding:16px 48px" onclick="startQuiz()"><i class="fas fa-rocket"></i> Start Quiz</button>
+</div>
+</div>
+<div class="page" id="quizPage">
+<header class="quiz-header"><div class="quiz-header-inner">
+<div class="quiz-info"><div class="q-counter" id="qCounter">1 / 50</div><div class="timer" id="timerDisplay"><i class="fas fa-clock"></i> <span id="timerText">--:--</span></div></div>
+<div class="quiz-actions">
+<button class="btn-icon" id="btnHint" title="Hint" onclick="showHint()"><i class="fas fa-lightbulb"></i></button>
+<button class="btn-icon" id="btnFlag" title="Flag" onclick="toggleFlag()"><i class="fas fa-flag"></i></button>
+<button class="btn-icon" id="btnSkip" title="Skip" onclick="skipQuestion()"><i class="fas fa-forward"></i></button>
+<button class="btn-icon" id="btnSplit" title="Split Screen" onclick="toggleSplit()"><i class="fas fa-columns"></i></button>
+<button class="btn-icon" id="btnMobile" title="Grid" onclick="toggleMobilePanel()" style="display:none"><i class="fas fa-grip"></i></button>
+<button class="btn btn-secondary btn-sm" onclick="openEndModal()"><i class="fas fa-stop"></i> End</button>
+</div>
+</div></header>
+<div class="quiz-body"><div class="quiz-main"><div class="question-card" id="questionCard"><div class="q-meta" id="qMeta"></div><div class="q-text" id="qText"></div><div class="options-list" id="optionsList"></div><div id="extraInfo"></div><div class="q-nav"><button class="btn btn-secondary btn-sm" onclick="prevQuestion()" id="btnPrev"><i class="fas fa-chevron-left"></i> Previous</button><div style="display:flex;gap:6px"><button class="btn-icon" title="Quick Review" onclick="quickReview()"><i class="fas fa-eye"></i></button></div><button class="btn btn-primary btn-sm" onclick="nextQuestion()" id="btnNext">Next <i class="fas fa-chevron-right"></i></button></div></div></div>
+<aside class="side-panel" id="sidePanel"><div class="card"><div class="panel-title">Navigator <button class="btn-icon" style="width:28px;height:28px;font-size:.7rem" onclick="toggleSplit()"><i class="fas fa-times"></i></button></div><div class="q-grid" id="qGrid"></div><div class="legend"><div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Correct</div><div class="legend-item"><div class="legend-dot" style="background:var(--wrong)"></div>Wrong</div><div class="legend-item"><div class="legend-dot" style="background:var(--skip)"></div>Skipped</div><div class="legend-item"><div class="legend-dot" style="background:var(--flag);opacity:.6"></div>Flagged</div></div><div class="stats-row"><div class="stat-box"><div class="stat-num" id="statCorrect">0</div><div class="stat-label">Correct</div></div><div class="stat-box"><div class="stat-num" id="statWrong" style="color:var(--wrong)">0</div><div class="stat-label">Wrong</div></div><div class="stat-box"><div class="stat-num" id="statSkipped" style="color:var(--skip)">0</div><div class="stat-label">Skipped</div></div><div class="stat-box"><div class="stat-num" id="statFlagged" style="color:var(--flag)">0</div><div class="stat-label">Flagged</div></div></div></div></aside></div>
+</div>
+<div class="page" id="reviewPage">
+<div class="results-container"><div class="results-hero"><div class="results-score" id="finalScore">0%</div><div class="results-label" id="finalLabel">Exam Complete</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px"><button class="btn btn-secondary" onclick="goHome()"><i class="fas fa-home"></i> Home</button><button class="btn btn-primary" onclick="retryWrong()" id="btnRetry" style="display:none"><i class="fas fa-redo"></i> Retry Wrong</button></div></div><div class="results-stats" id="resultsStats"></div><div class="filter-row" id="filterRow"><button class="btn btn-sm btn-primary" onclick="filterReview('all',this)">All</button><button class="btn btn-sm btn-secondary" onclick="filterReview('wrong',this)"><i class="fas fa-times-circle"></i> Wrong</button><button class="btn btn-sm btn-secondary" onclick="filterReview('flagged',this)"><i class="fas fa-flag"></i> Flagged</button><button class="btn btn-sm btn-secondary" onclick="filterReview('skipped',this)"><i class="fas fa-forward"></i> Skipped</button></div><div class="review-list" id="reviewList"></div></div>
+</div>
+<script>
+/* =================== QUESTION DATABASE =================== */
+/* [question, optA, optB, optC, optD, correct(0-3), rationale, source, hint] */
+const DB=[
+/* === L1: Overview (50) === */
+["Health promotion is defined as:","The process of treating diseases","The process of enabling people to increase control over and improve their health","The process of diagnosing illnesses","The process of hospital administration",1,"Health promotion is enabling people to increase control over and improve their health.","L1 p.37","Think about who is in control."],
+["Health education involves:","Consciously constructed opportunities for learning to facilitate voluntary behaviour change","Forced changes in behaviour","Only applied to individuals","Only applied to communities",0,"Health education is consciously constructed opportunities for learning to facilitate voluntary changes in behaviour.","L1 p.37","The keyword is voluntary."],
+["Health promotion professional competencies refer to:","Medical degrees only","Foundation knowledge, skills, values and attributes for professional practice","Administrative skills only","Research publication skills",1,"Competencies refer to foundation knowledge, skills, values and attributes required for practice.","L1 p.37","Competencies go beyond degrees."],
+["Wellbeing is best described as:","Absence of disease","The optimal state including physical, psychological, social, spiritual and economic dimensions","Physical fitness only","Mental health only",1,"Wellbeing is realisation of fullest potential physically, psychologically, socially, spiritually and economically.","L1 p.34","Think holistically."],
+["A contributing factor is:","Only a genetic factor","Any aspect of behaviour, society or environment contributing to risk or protective factor","Only a behavioural factor","Only an environmental factor",1,"Any aspect of behaviour, society or environment that contributes to risk or protective factor.","L1 p.34","Multiple domains contribute."],
+["Primary prevention includes:","Reducing consequences of disease","Detecting disease early","Actions to reduce the risk of disease","Treating established disease",2,"Primary prevention includes actions to reduce the risk of disease.","L1 p.35","Primary = first line of defense."],
+["Secondary prevention involves:","Detecting disease very early often before symptomatic","Reducing risk of disease","Reducing consequences of established disease","Curing the disease completely",0,"Secondary prevention detects disease very early, often before symptomatic.","L1 p.35","Secondary = screening."],
+["Tertiary prevention aims to:","Prevent disease occurrence","Detect disease early","Reduce consequences of disease once already established","Eliminate all risk factors",2,"Tertiary prevention reduces consequences of disease once established.","L1 p.35","Tertiary = managing established disease."],
+["A health promotion practitioner works to:","Treat diseases","Promote health and reduce health inequities","Provide only bedside care","Administer hospitals",1,"Works to promote health and wellbeing and reduce health inequities.","L1 p.35","Key phrase: reduce inequities."],
+["A health promotion setting is:","Only a hospital","Only a clinic","Where environmental, organisational and personal factors interact to affect health","Only a school",2,"The place or social context where environmental, organisational and personal factors interact.","L1 p.35","Not limited to healthcare."],
+["A health promotion program is:","A random set of activities","A coherent series of goals, objectives, strategies and activities for improving health","A single lecture","A medication prescription",1,"A coherent series of goals, objectives, strategies and activities for improving health.","L1 p.42","Coherent and structured."],
+["Quality of life refers to:","Absence of illness","Perception that needs are met regardless of health status","High income only","Physical fitness only",1,"Perception that needs are being met regardless of health status or conditions.","L1 p.42","Subjective perception matters."],
+["Empowerment is:","Giving orders to patients","A social-action process promoting participation towards increased control and social justice","Medical treatment","Physical rehabilitation",1,"A social-action process promoting participation towards increased control and social justice.","L1 p.35","About gaining control, not orders."],
+["Empowerment for health means:","Taking medication as prescribed","Gaining greater control over decisions affecting health","Following doctors orders","Hospital admission",1,"Gaining greater control over decisions and actions affecting health.","L1 p.35","Individual is in charge."],
+["Enabling in health promotion means:","Doing everything for the patient","Taking action in partnership to empower through mobilisation of resources","Providing free medication","Building hospitals",1,"Taking action in partnership to empower through mobilisation of resources.","L1 p.36","Partnership and mobilisation."],
+["An enabling factor is:","Only a financial resource","Any characteristic facilitating health behaviour or conditions affecting health","Only a physical resource","Only a human resource",1,"Any characteristic of individual, group or environment facilitating health behaviour.","L1 p.36","Can facilitate good OR ill health."],
+["Mediation in health promotion is:","Legal dispute resolution","Reconciling different interests in ways that promote and protect health","Counselling patients","Physical therapy",1,"Reconciling different interests in ways that promote and protect health.","L1 p.36","Balancing competing interests."],
+["Health literacy is:","The ability to read medical books","Cognitive and social skills determining ability to access, understand and use health info","Having a medical degree","Working in healthcare",1,"Cognitive and social skills determining motivation and ability to access, understand and use health info.","L1 p.38","Skills, not credentials."],
+["A reinforcing factor is:","Any reward or punishment following or anticipated as consequence of health behaviour","Only financial reward","Only punishment","Only positive feedback",0,"Any reward, punishment or feedback following or anticipated as consequence of health behaviour.","L1 p.40","Can be positive or negative."],
+["Evaluation in health promotion is:","Grading students","Deciding worth or value through measurement and comparison","Conducting research only","Publishing papers",1,"Process of deciding worth or value through measurement, observation and comparison.","L1 p.37","Both measurement AND judgment."],
+["A program goal is:","A short-term outcome","The desired long-term measurable outcome","A daily task","An immediate result",1,"Desired long-term measurable outcome of a health promotion program.","L1 p.37","Long-term and measurable."],
+["An objective differs from a goal because it is:","Long-term and vague","Short-term and measurable specifying how much, by when, by whom","Not measurable","Only about knowledge",1,"Short-term, measurable impact specifying how much, by when, by whom.","L1 p.41","SMART criteria apply."],
+["The iceberg model helps understand:","Ocean ecosystems","Individual and environmental determinants and relationships to health outcomes","Cold weather effects","Ship navigation",1,"Useful way to understand individual and environmental determinants and relationships.","L1 p.66","Iceberg is a metaphor."],
+["The top section of the iceberg represents:","Hidden determinants","Observable health states including mortality, morbidity, DALYs","Socio-ecological determinants","Individual physiological factors",1,"Measurable states of physical, mental, social and spiritual health and wellbeing.","L1 p.67","Above water = visible and measurable."],
+["DALYs stands for:","Daily Activity Life Years","Disability-Adjusted Life Years","Disease Assessment Life Years","Diagnostic Activity Life Years",1,"Disability-Adjusted Life Years.","L1 p.67","Combines years lost and years with disability."],
+["QALYs stands for:","Quality Activity Life Years","Quality Adjusted Life Years","Quantitative Assessment Life Years","Quick Analysis Life Years",1,"Quality Adjusted Life Years.","L1 p.67","Adjusts life years by quality."],
+["The second section of the iceberg includes:","Socio-ecological determinants","Individual physiological and behavioural factors like hypertension and smoking","Political factors","Economic policies",1,"Individual physiological and behavioural factors commonly focused on in public health.","L1 p.67","Just below waterline, identifiable with tools."],
+["The deepest section includes:","Observable health states","Individual behavioural factors","Socio-ecological determinants called causes of the causes","Physical health indicators",2,"Majority of socio-ecological determinants, the causes of the causes.","L1 p.67","Deepest = hardest to detect."],
+["HeaLYs stands for:","Health Activity Life Years","Healthy Life Years","Healing Life Years","Health Assessment Life Years",1,"Healthy Life Years.","L1 p.67","A health indicator in the top section."],
+["Health education can be applied to:","Individuals only","Groups only","Organisations and communities only","Individuals, groups, organisations and communities",3,"Can be applied to individuals, groups, organisations and communities.","L1 p.37","Operates at all levels."],
+["Wellbeing includes role fulfilment in:","Family only","Workplace only","Family, community, worship, workplace and other settings","Hospital only",2,"Fulfilment of role expectations in family, community, worship, workplace and other settings.","L1 p.34","Spans all life settings."],
+["Causes of the causes refers to:","Bacteria and viruses","Socio-ecological determinants at deepest level","Individual behaviours only","Genetic factors only",1,"Socio-ecological determinants at the deepest level of the iceberg.","L1 p.67","Deepest determinants cause visible factors."],
+["A program is planned in response to:","Random requests","An identified health priority based on theory and evidence","Hospital orders","Pharmaceutical suggestions",1,"Planned in response to identified health priority based on scientific theory and evidence.","L1 p.42","Evidence-based and priority-driven."],
+["Self-rated health is in which section?","Top section","Second section","Third section","Not in the model",0,"Self-rated health is an observable indicator in the top section.","L1 p.67","Directly reported = observable."],
+["Life expectancy falls under:","Top section","Second section","Third section","Not in model",0,"Life expectancy is an observable indicator in the top section.","L1 p.67","Measurable statistic above waterline."],
+["Smoking is in which section?","Top section","Second section","Third section","Not included",1,"Smoking is an individual behavioural factor in the second section.","L1 p.67","Behavioural risk factor just below surface."],
+["Hypertension is in which section?","Top section","Second section","Third section","Not included",1,"Individual physiological factor in the second section.","L1 p.67","Identifiable but not directly visible."],
+["Physical inactivity is in which section?","Top section","Second section","Third section","Not included",1,"Individual behavioural factor in the second section.","L1 p.67","Behavioural risk factor below waterline."],
+["Poor nutrition falls under:","Top section","Second section","Third section","Not included",1,"Individual behavioural factor in the second section.","L1 p.67","Measurable with available tools."],
+["Substance use is in which section?","Top section","Second section","Third section","Not included",1,"Individual behavioural factor in the second section.","L1 p.67","Behavioural risk factor."],
+["Mortality rates are in which section?","Top section","Second section","Third section","Not included",0,"Measurable observable states in the top section.","L1 p.67","Directly measurable above waterline."],
+["Morbidity rates are in which section?","Top section","Second section","Third section","Not included",0,"Observable health indicators in the top section.","L1 p.67","Collected and measurable data."],
+["Tools for second section risk factors are:","Not available","Readily available","Only theoretical","Only experimental",1,"Tools are readily available to identify risk or protective factors in the second section.","L1 p.67","Unlike the deepest section."],
+["Socio-ecological determinants in third section are:","Easy to detect","Difficult to detect","Not relevant","Only about diet",1,"Much more difficult to detect.","L1 p.67","Deep beneath the surface."],
+["Empowerment promotes:","Dependence on providers","Participation towards increased control","Passive compliance","Medication adherence only",1,"Promotes participation towards increased control.","L1 p.35","Opposite of dependence."],
+["Health literacy determines:","Only reading ability","Motivation and ability to access, understand and use health info","Only writing ability","Only communication skills",1,"Determines motivation and ability to access, understand and use information.","L1 p.38","Access, understand, use."],
+["Which is a reinforcing factor?","A health pamphlet","Praise from a doctor for quitting smoking","A hospital building","A medication",1,"Praise is a reward following health behaviour, a reinforcing factor.","L1 p.40","Reward/punishment tied to behaviour."],
+["The iceberg model helps understand:","Only physical health","Relationships between determinants and outcomes","Only mental health","Only spiritual health",1,"Helps understand relationships between determinants and health outcomes.","L1 p.66","Shows connections between levels."],
+
+/* === L2: Health Promotion Practice (50) === */
+["Conceptual health promotion models provide:","Funding for programs","Structure and organisation to a program","Medical treatment plans","Nursing schedules",1,"Provide structure and organisation to a health promotion program.","L2 p.342","Framework, not funding."],
+["Which is a health promotion model?","Medical Model","Ottawa Charter for Health Promotion","Biopsychosocial Model","Disease Model",1,"Ottawa Charter is used to guide health promotion practice.","L2 p.342","Specifically for health promotion."],
+["The PRECEDE-PROCEED Model is for:","Surgical procedures","Guiding health promotion practice","Nursing diagnosis","Medical diagnosis",1,"Used to guide health promotion practice.","L2 p.342","A planning model."],
+["The practice cycle is:","A one-time process","An ongoing iterative cycle of assessing, planning, implementing and evaluating","Only about evaluation","Only about planning",1,"Ongoing iterative cycle followed by re-assessing, re-planning, re-implementing, re-evaluating.","L2 p.346","Iterative and continuous."],
+["Community assessment results in:","A treatment plan","A comprehensive description of assets and needs of a population","A medication list","A surgical plan",1,"Comprehensive description of assets and needs of a defined population.","L2 p.356","Understanding the community."],
+["Primary building blocks are:","Under community control","Controlled by outsiders","Outside the community","Government controlled",0,"Assets largely under community control.","L2 p.358","Community-owned."],
+["Secondary building blocks are:","Under community control","In community but controlled by outsiders","Outside the community","International resources",1,"Assets in the community but controlled by outsiders.","L2 p.358","In community but NOT controlled by it."],
+["Potential building blocks are:","Under community control","Controlled by outsiders within community","Outside community controlled by outsiders","Individual assets",2,"Resources outside the community controlled by outsiders.","L2 p.358","Outside, requiring empowerment."],
+["Example of secondary building block:","Citizens associations","Hospitals and schools","Public capital expenditures","Religious organisations",1,"Hospitals, schools are secondary - in community but controlled by outsiders.","L2 p.358","Citizens=primary, hospitals=secondary, expenditures=potential."],
+["Felt need is:","What experts say people need","What people say they need","What services demonstrate","What comparisons show",1,"Most easily described as what people say they need.","L2 p.360","Expressed by the people."],
+["Expressed need is:","Felt need turned into action","What experts determine","What other communities have","What policy states",0,"Felt need turned into action, demonstrated by use of services.","L2 p.360","Felt need becomes visible through action."],
+["Normative need is determined by:","Community members","Experts based on research and professional opinion","Comparing with other areas","Service utilization",1,"Determined by experts on basis of research and professional opinion.","L2 p.364","Expert-determined standards."],
+["Comparative need is determined by:","Experts","Community feelings","Comparing services in one area with another","Service utilization rates",2,"Comparing services in one population with another.","L2 p.365","Looking at similar areas."],
+["Safe levels of air quality exemplify:","Felt need","Expressed need","Normative need","Comparative need",2,"Determined by experts - normative need.","L2 p.364","Expert-set standards."],
+["Secondary data sources provide:","New survey data","Data from existing statistical and epidemiological sources","Focus group data","Interview data",1,"Data from existing sources such as statistical and epidemiological data.","L2 p.366","Already exists."],
+["Primary data sources provide:","Existing published data","New data directly from community members","Government reports only","Hospital records only",1,"New data directly from community members or by observation.","L2 p.378","First-hand, newly collected."],
+["Literature review before a program:","Is unnecessary","Prevents wasting time and repeating mistakes","Is only academic","Should be done after implementation",1,"Prevents wasting time and repeating mistakes others have made.","L2 p.367","Learn from others first."],
+["Epidemiological data come from:","Only hospital records","Registries, health surveys, social surveys, hospital records, morbidity data","Only death certificates","Only birth certificates",1,"Multiple sources including registries, surveys, hospital records.","L2 p.373","Many data sources."],
+["Community profiles are found on:","Hospital websites","Local government municipality websites","Pharmaceutical websites","Social media",1,"Usually available on local government municipality websites.","L2 p.374","Local government collects this."],
+["Policy documents for assessment:","Should be accepted without question","Must be compared with local evidence","Are always accurate","Replace community input",1,"Must be compared with local evidence rather than assumed to reflect local picture.","L2 p.376","Politically determined - verify locally."],
+["Built environment assessment includes:","Only indoor spaces","Pollution, recreational space, car-oriented design impacts","Only natural landscapes","Only building codes",1,"Dirty industries, recreational space, car-oriented design affecting access.","L2 p.376","Human-made structures and layout."],
+["Social environment includes:","Only economic factors","Social capital, justice, structures, communication, power distribution","Only political factors","Only religious factors",1,"Social capital, social justice, structures, communication, power distribution.","L2 p.377","How people relate and organise."],
+["A community forum is:","An online discussion board","A public meeting for residents to express opinions","A private expert meeting","A government hearing",1,"Public meeting where residents express opinions about priorities.","L2 p.381","Public, open, community voice."],
+["A focus group is:","A large public meeting","A group interview with particular focus and common characteristics","An individual interview","A written survey",1,"Group interview with particular focus, people with common characteristics.","L2 p.381","Specific topic + shared characteristics."],
+["Photovoice is:","Photography as a hobby","Community members capturing images of strengths and needs","A video recording technique","A social media platform",1,"Community members capture images of strengths and needs as they see them.","L2 p.382","Visual storytelling by community."],
+["Quantitative research explores:","How and why questions","How many and amongst whom questions","Only feelings","Only individual stories",1,"Explores how many and amongst whom questions about a community.","L2 p.384","Numbers, prevalence, distribution."],
+["Most common quantitative community data method:","Focus groups","Community survey","Interviews","Observation",1,"Most common method is the community survey.","L2 p.384","Surveys are the workhorse."],
+["The survey instrument most commonly used is:","Interview guide","Questionnaire","Camera","Tape recorder",1,"Questionnaire is most commonly used.","L2 p.384-385","Structured written tool."],
+["Planning addresses priorities from:","Stage 4","Stage 1 Community Assessment","Stage 3","Stage 2 only",1,"Addresses priorities identified in Stage 1.","L2 p.387","Assessment first, then planning."],
+["Program plan includes:","Only goals","Goals, objectives, sub-objectives, strategies, activities and evaluation","Only activities","Only evaluation",1,"Goals, objectives, sub-objectives, strategies, activities and evaluation.","L2 p.387","Comprehensive elements."],
+["SMART objectives are:","Simple, Meaningful, Accurate, Relevant, Timely","Specific, Measurable, Achievable, Relevant, Timescale","Standard, Measurable, Ambitious, Realistic, Targeted","Specific, Measurable, Attainable, Reliable, Tested",1,"Specific, Measurable, Achievable, Relevant, Timescale.","L2 p.393","Can you measure it? Deadline?"],
+["Implementation requires:","Only starting activities","Activating strategies per plan with good documentation","Only documentation","Only evaluation",1,"Activating strategies according to plan with good documentation.","L2 p.398","Doing AND documenting."],
+["Evaluation is described as:","Grading students","Judging the value or worth of something","Treating patients","Diagnosing diseases",1,"Process of judging the value or worth of something.","L2 p.398","Judgment of value."],
+["After evaluation the cycle involves:","Stopping","Re-assessing, re-planning, re-implementing, re-evaluating","Starting unrelated program","Moving communities",1,"Re-assessing, re-planning, re-implementing, re-evaluating continuously.","L2 p.346","Loops back."],
+["Preliminary consultations involve talking with:","Only doctors","Community members, police, teachers, practitioners, workers, council staff","Only nurses","Only officials",1,"Broad range: community members, police, teachers, practitioners, workers, council staff.","L2 p.380","Many stakeholders."],
+["Windshield tours assess:","Driving tests","Environment like housing, facilities, roads","Tourism","Police patrols",1,"Assess environment: housing, recreational facilities, roads, natural environment.","L2 p.382","Observe with your eyes."],
+["Survey sample size requires:","Guessing","Expertise in survey development","Any number","Surveying everyone",1,"Requires involvement of people with expertise in survey development.","L2 p.384","Scientific decision."],
+["Which is NOT a secondary data source?","Peer-reviewed literature","Epidemiological profile","Focus groups","Local community profile",2,"Focus groups are primary data; others are secondary.","L2 p.366","Secondary=existing, focus groups=new."],
+["Citizens associations are:","Secondary building blocks","Primary building blocks","Potential building blocks","External resources",1,"Primary building blocks under community control.","L2 p.358","Community-controlled."],
+["Public capital expenditures are:","Primary building blocks","Secondary building blocks","Potential building blocks","Internal resources",2,"Potential building blocks outside the community.","L2 p.358","Government-level, outside community."],
+["Safe lead ingestion levels exemplify:","Felt need","Expressed need","Normative need","Comparative need",2,"Expert-determined standard = normative need.","L2 p.364","Expert standard."],
+["Waiting lists for child care demonstrate:","Felt need","Expressed need","Normative need","Comparative need",1,"Demand for services = expressed need.","L2 p.360","People acting = expressed."],
+["Community wanting more ICU beds is:","Felt need","Expressed need","Normative need","Comparative need",0,"People saying what they want = felt need.","L2 p.360","Expressed by the people."],
+["An area needing a service because similar areas have one is:","Felt need","Expressed need","Normative need","Comparative need",3,"Comparing across similar areas = comparative need.","L2 p.365","Comparison between areas."],
+["Qualitative research aims to:","Count numbers","Encapsulate understandings, interpretations and experiences","Measure prevalence","Calculate incidence",1,"Encapsulates understandings, interpretations and experiences.","L2 p.379","Depth, meaning, experience."],
+["Plan changes during implementation should be:","Ignored","Documented with reasons","Avoided","Made secretly",1,"Any changes and reasons should be documented.","L2 p.398","Transparency and learning."],
+["Social capital is:","Financial resources","The glue that binds people","Physical infrastructure","Government funding",1,"The glue that binds people.","L2 p.377","Trust, networks, relationships."],
+["All health promotion models:","Are perfect","Have strengths and weaknesses but address practice cycle components","Are identical","Replace evaluation",1,"No perfect models; all have strengths and weaknesses but address cycle components.","L2 p.342","Trade-offs in every model."],
+["The Red Lotus Model guides:","Mental illness treatment","Health promotion practice","Disease diagnosis","Medication prescribing",1,"Used to guide health promotion practice.","L2 p.342","Another practice-guiding model."],
+
+/* === L3: Health Education Practice (50) === */
+["Health education is defined as:","Formal teaching sessions only","Consciously constructed opportunities for learning to improve health literacy","Providing medications","Conducting physical exams",1,"Consciously constructed opportunities for learning to improve health literacy.","L3 p.600","Consciously constructed + health literacy."],
+["Health education entails:","Only formal teaching","Much more than teaching: knowledge, skills, analysis and interaction","Only knowledge transmission","Only skill demonstration",1,"Much more than teaching; focuses on knowledge, skills, analysis and interaction.","L3 p.600","Broader than lectures."],
+["Health education focus must be on:","Knowledge transmission only","Knowledge, skills, analysis and interaction for informed decision-making","Exam preparation","Certification",1,"Knowledge, skills enhancement, analysis and interaction for informed decision-making.","L3 p.600","Informed decision-making is the goal."],
+["Health education can occur at:","Individual level only","Community level only","Person, group, community-wide and political levels","Hospital level only",2,"Different levels: person, group, community-wide and political.","L3 p.600","From one-on-one to policy."],
+["Health literacy is:","A social determinant and global priority","Only about reading ability","Only about writing ability","Only about communication",0,"A social determinant of health, a global priority (WHO).","L3 p.597","WHO recognition at highest level."],
+["Health literacy is defined as:","Ability to read medical texts","Cognitive and social skills determining ability to access, understand and use health info","Having a medical degree","Working in a hospital",1,"Cognitive and social skills determining motivation and ability to access, understand and use information.","L3 p.602","Access, understand, use."],
+["Four core skills of health literacy (Begoray & Kwan):","Read, write, speak, listen","Access, understand, evaluate, communicate","Think, feel, do, reflect","See, hear, touch, taste",1,"Access, understand, evaluate and communicate.","L3 p.603","A-U-E-C."],
+["Basic/functional literacy enables:","Critical analysis of health systems","Effective functioning and informed personal health decisions","Application to different situations","Influencing community change",1,"Enables functioning effectively and informed personal health decisions.","L3 p.602","Personal, functional level."],
+["Communicative/interactive literacy is:","Basic reading ability","Higher-level processing enabling application of knowledge to different situations","Critical analysis for social change","Only verbal communication",1,"Higher-level processing capacity enabling application of knowledge to different situations.","L3 p.602","Apply knowledge in various contexts."],
+["Critical literacy enables:","Basic functioning","Application to different situations","Critical analysis to influence change in wider community situations","Only reading",2,"Critical analysis to influence change in wider community and social situations.","L3 p.602","Highest level, addresses determinants."],
+["Higher health literacy results in:","Worse outcomes","Better outcomes and cost savings","No change","Increased costs",1,"Better health outcomes, better service utilization, cost savings.","L3 p.604","Win-win: better outcomes AND savings."],
+["The teach-back technique involves:","Teaching back to educator","Asking person to state in own words what they need to know","Using educational videos","Providing written materials",1,"Asking person to state in their own words what they need to know.","L3 p.610","In their own words, not parroting."],
+["Which is NOT a benefit of health literacy?","Empowering decision making","Enabling care partnerships","Increasing healthcare costs","Being an asset for life",2,"Health literacy reduces costs, not increases them.","L3 p.604","Costs go DOWN with literacy."],
+["The transtheoretical model describes:","Types of diseases","Stages during process of changing behavior","Types of settings","Types of nursing roles",1,"Different stages during the process of changing a behavior.","L3 p.622","Stages of change model."],
+["Precontemplation stage:","Actively changing","Not considering changing behavior","Sustained change 6+ months","Preparing to change",1,"Not even considering changing or consciously intending not to change.","L3 p.622","Pre = before thinking about it."],
+["Contemplation stage:","Already changed","Considers making a specific behavior change","Not thinking about change","Has relapsed",1,"Considers making a specific behavior change.","L3 p.622","Thinking about it but not acting."],
+["Preparation stage:","No intention to change","Intention to change in next 30 days with preparatory steps","Sustained change 6+ months","Active change less than 6 months",1,"Intention to change in next 30 days with preparatory steps taken.","L3 p.622","Getting ready, small steps."],
+["Action stage means behavior commenced but:","Is habitual","Is not yet habitual (less than 6 months)","Sustained for a year","Has terminated",1,"Commenced but not yet habitual, less than 6 months.","L3 p.622","Doing it but not automatic yet."],
+["Maintenance stage:","Change just started","Change sustained with health outcomes occurring","No change occurred","In precontemplation",1,"Change sustained and some anticipated health outcomes occurring.","L3 p.622","Keeping it going."],
+["Termination describes:","Ending a program","No temptation to relapse, not a stage but a normal state","Relapse after change","Giving up",1,"No temptation to relapse; not a stage but a normal state.","L3 p.622","Fully integrated behavior."],
+["Social cognitive theory was originally called:","Cognitive behavioral theory","Social learning theory","Operant conditioning","Classical conditioning",1,"Originally called social learning theory (Bandura, 1986).","L3 p.624","Bandura renamed it."],
+["Social cognitive theory guides by:","Only building knowledge","Building knowledge, creating suitable environment, reinforcing behaviours","Only modifying environment","Only reinforcing",1,"Building cognitive knowledge, creating suitable environment, reinforcing behaviours.","L3 p.624","Three pillars."],
+["Learning is defined as:","Memorizing information","A change in behavior observable or measured","Passing examinations","Attending classes",1,"Change in behavior (knowledge, attitudes, skills) observable or measured.","L3 p.626","Observable/measurable change."],
+["Teaching is defined as:","Lecturing students","Deliberate interventions sharing information to meet intended outcomes","Providing reading materials","Conducting exams",1,"Deliberate interventions sharing information/experience to meet intended outcomes.","L3 p.626","Deliberate + intentional."],
+["Pedagogy is:","Art of helping adults learn","Art and science of teaching based on knowledge transmission","A medical specialty","A nursing specialty",1,"Art and science of teaching based on transmission of knowledge.","L3 p.627","Traditional teacher-centered."],
+["Andragogy is:","Art of teaching children","Art of helping adults learn, centred on learner","A medical procedure","A research methodology",1,"Art and science of helping adults learn, learner-centred.","L3 p.628","Malcolm Knowles theory."],
+["In adult learning, the learner is:","Passive recipient","Independent and self-directed","Dependent on teacher","Not involved",1,"Independent and self-directed, taking responsibility for own learning.","L3 p.628","Adults take charge."],
+["Adult learners use prior experience as:","A barrier","A resource to add to their learning","Irrelevant","A distraction",1,"Use prior knowledge and experience as a resource.","L3 p.628","Experience = asset."],
+["Adult learners are motivated to:","Get grades only","Solve a problem or fill a knowledge gap with immediate application","Get certification only","Get promotion only",1,"Motivated to solve a problem or fill knowledge gap with immediate application.","L3 p.628","Relevance and immediacy."],
+["Bloom taxonomy classifies learning into:","Two domains","Three: cognitive, affective, psychomotor","Four domains","Five domains",1,"Cognitive, affective and psychomotor domains.","L3 p.630","Thinking, feeling, doing."],
+["Cognitive domain relates to:","Feelings and emotions","Recall of knowledge and intellectual abilities","Physical skills","Social interactions",1,"Recall and recognition of knowledge and intellectual abilities.","L3 p.631","Thinking, knowing."],
+["Affective domain relates to:","Knowledge and intellect","Changes in interest, attitudes, values and appreciation","Motor skills","Physical abilities",1,"Changes in interest, attitudes, values, appreciation and emotional responses.","L3 p.634","Feelings, values, attitudes."],
+["Psychomotor domain involves:","Thinking processes","Emotional responses","Applying knowledge through fine and gross motor abilities","Social skills",2,"Acquiring fine and gross motor abilities.","L3 p.634","Physical skills, doing."],
+["Three conditions for psychomotor domain:","Time, money, resources","Ability to learn, sensory image, opportunity to practise","Reading, writing, arithmetic","Motivation, intelligence, personality",1,"Ability to learn, sensory image of skill, opportunity to practise.","L3 p.634","Can do, can picture, can practise."],
+["Cognitive understanding is necessary before:","Affective learning","Effectively applying learning in other domains","Psychomotor learning only","Any assessment",1,"Generally necessary before effectively applying in other domains.","L3 p.631","Know it before feeling or doing it."],
+["Allowing people to direct learning:","Is unnecessary","Is paramount to successful education leading to health literacy","Creates confusion","Is only for skilled learners",1,"Active participation in directing process is paramount.","L3 p.637","Essential, not optional."],
+["Dont own the topic means:","Dont be knowledgeable","Relinquish control and allow group to be led by participants","Dont prepare content","Let others teach",1,"Relinquish control and allow group to be led by participants.","L3 p.642","Facilitator, not dictator."],
+["Presenting information in logical steps:","Is unnecessary","Helps build complex ideas on simpler ones","Is only for children","Should be avoided",1,"Logical sequence building complex ideas on simpler ones.","L3 p.641","Simple to complex scaffolding."],
+["Building on what people know:","Is not important","Ensures education starts from easiest point","Creates confusion","Is only for skilled learners",1,"Start from where easiest for people to begin to learn.","L3 p.640","Meet learners where they are."],
+["Being aware of peoples life context:","Is unnecessary","Helps ensure education doesnt occur out of context","Only applies to hospitals","Only applies to communities",1,"Ensures education does not occur out of context of peoples lives.","L3 p.639","Context matters."],
+["Using varied approaches:","Is unnecessary","Helps maintain concentration and engagement","Creates confusion","Is only for children",1,"Prevents losing concentration from insufficient variation.","L3 p.641","Variety keeps engagement."],
+["Ensuring realistic achievements:","Is not necessary","Makes education more effective","Lowers standards","Is only for weak learners",1,"More effective with realistic achievable goals rather than too much at once.","L3 p.640","Small wins build momentum."],
+["Role modelling is a concept from:","Health belief model","Social cognitive theory","Transtheoretical model","Theory of reasoned action",1,"Part of social cognitive theory reinforcement.","L3 p.625","Banduras concept."],
+["Self-efficacy is from:","Health belief model","Social cognitive theory","Theory of planned behavior","Stages of change",1,"Key concept in social cognitive theory.","L3 p.625","Banduras self-efficacy."],
+["Which is NOT one of four behavior change models?","Health belief model","Social cognitive theory","Medical model","Transtheoretical model",2,"Four: HBM, Theory of Reasoned Action/Planned Behavior, Transtheoretical, Social Cognitive.","L3 p.615","Medical model is for treatment."],
+["Affective domain example was about:","Stating a definition","Explaining reasons for anxiety about self-care","Performing a physical exam","Listing symptoms",1,"Explaining reason for anxiety about self-care management.","L3 p.634","Feelings and emotions."],
+["Psychomotor domain example was:","Stating a definition","Explaining feelings","Performing breast self-exam on a model","Discussing a topic",2,"Performing breast self-exam on a model with 100% accuracy.","L3 p.635","Physical skill demonstration."],
+["Learning domains can be used as:","Only assessment tools","Framework for writing objectives, selecting strategies and sequencing","Only for grading","Only for research",1,"Framework for writing objectives, selecting strategies, sequencing activities.","L3 p.630","Versatile planning tools."],
+["Health literacy enables:","Dependence on providers","Better control over factors influencing health","Increased hospital visits","More medication use",1,"Enables people to gain better control over factors influencing their health.","L3 p.597","Empowerment and control."],
+
+/* === L4: Determinants of Learning (50) === */
+["Three determinants of learning are:","Knowledge, attitude, skills","Learning needs, readiness to learn, learning style","Cognitive, affective, psychomotor","Physical, emotional, social",1,"Learning needs, readiness to learn, and learning style preference.","L4 p.120","Three pillars of assessment."],
+["Learning needs are defined as:","What the teacher wants to teach","Gaps between desired and actual performance","What textbooks contain","What exams test",1,"Gaps in knowledge between desired and actual level of performance.","L4 p.122","Gap between where you are and should be."],
+["Learning needs gaps may arise from:","Lack of knowledge only","Lack of knowledge, attitude, or skill","Lack of resources only","Lack of time only",1,"May arise from lack of knowledge, attitude, or skill.","L4 p.122","Three domain gaps."],
+["First step in assessing learning needs:","Collecting data","Identifying the learner","Prioritizing needs","Writing objectives",1,"Identify the learner - who is the audience.","L4 p.123","Know WHO before WHAT."],
+["Establishing a trusting environment:","Is unnecessary","Helps learners feel secure, respected, and concerns taken seriously","Speeds up learning","Helps memorization",1,"Helps learners feel secure, believe concerns are taken seriously, feel respected.","L4 p.123","Trust is foundational."],
+["Collecting data from the learner:","Only physical exam","Allowing patients to identify what is important and perceived needs","Only medical records","Only tests",1,"Allow patients to identify what is important and their perceived needs.","L4 p.124","Ask the learner directly."],
+["Engaging learners in defining problems:","Wastes time","Motivates them because invested in tailored program","Creates confusion","Is unnecessary",1,"Motivates them because invested in planning a tailored program.","L4 p.124","Ownership = motivation."],
+["Maslows hierarchy helps educators:","Prioritize basic needs before higher needs","Ignore basic needs","Focus only on higher needs","Determine learning styles",0,"Prioritize so basic needs are addressed before higher needs.","L4 p.124","Physiological first, then learning."],
+["A patient in pain learning about diet:","Should proceed immediately","Should have physiological needs addressed first","Doesnt need diet education","Should only learn about pain",1,"Learning about diet likely cannot occur if pain is not addressed first.","L4 p.124","Pain blocks learning."],
+["Prioritizing needs helps patients:","Avoid learning","Set realistic and achievable learning goals","Learn everything at once","Skip important content",1,"Set realistic and achievable learning goals and choose essential information.","L4 p.124","Cannot learn everything at once."],
+["If educational resources are unavailable:","Proceed anyway","Focus on other identified needs","Cancel all education","Use irrelevant resources",1,"Better to focus on other identified needs.","L4 p.126","Do not plan what you cannot deliver."],
+["Assessing organizational demands reveals:","Individual patient needs","Climate, philosophy, mission, strategic plan and goals","Community health status","Learning styles",1,"Climate, philosophy, mission, strategic plan and goals.","L4 p.126","Organization context shapes possibilities."],
+["Time-management in assessment:","Only scheduling","Good initial assessment upfront and giving learners time to offer perceptions","Only documenting","Only evaluating",1,"Good initial assessment upfront and giving learners time for their perceptions.","L4 p.126","Invest time upfront to save later."],
+["Readiness to learn is defined as:","Being physically present","When learner demonstrates interest in learning necessary information","Having completed prerequisites","Being registered",1,"When learner demonstrates interest in learning information to maintain optimal health.","L4 p.131","Interest + timing."],
+["PEEK stands for:","Physical, Emotional, Experiential, Knowledge","Primary, Emotional, Environmental, Knowledge","Physical, Educational, Experiential, Kinesthetic","Personal, Emotional, Ethical, Knowledge",0,"Physical, Emotional, Experiential, and Knowledge readiness.","L4 p.132","Use PEEK to assess four types."],
+["Physical readiness has five components:","Diet, exercise, sleep, water, rest","Ability, complexity, environment, health status, gender","Height, weight, BMI, BP, HR","Vision, hearing, touch, taste, smell",1,"Measures of ability, complexity of task, environmental effects, health status, gender.","L4 p.132","A-C-E-H-G."],
+["Measures of ability include:","Only strength","Fine/gross motor, sensory acuity, strength, flexibility, coordination, endurance","Only cognitive ability","Only social ability",1,"Fine/gross motor, sensory acuity, strength, flexibility, coordination, endurance.","L4 p.132","Multiple physical capabilities."],
+["More complex the task:","The easier to achieve","The more difficult to achieve","The less important","The faster learned",1,"The more complex the task, the more difficult to achieve.","L4 p.132","Complexity = difficulty."],
+["Intermittent noise tends to:","Have less effect than steady noise","Have greater disruptive effects than steady-state noise","Have no effect","Have positive effects",1,"Greater disruptive effects than steady-state noise.","L4 p.133","Unpredictable noise is worse."],
+["Giving a sedative before learning:","Enhances learning","May reduce apprehension but impair cognitive and psychomotor abilities","Has no effect","Improves memory",1,"May reduce apprehension but cognitive and psychomotor abilities may be impaired.","L4 p.133","Less anxiety but less capacity."],
+["Research on gender suggests:","No differences exist","Women generally more receptive to medical care than men","Men learn faster","Women learn faster",1,"Women generally more receptive to medical care, take fewer health risks.","L4 p.133","Linked to caregiver roles."],
+["Anxiety influences ability at:","Only cognitive level","Cognitive, affective and psychomotor levels","Only psychomotor level","Only affective level",1,"Influences ability at cognitive, affective and psychomotor levels.","L4 p.134","All domains affected."],
+["High stress can be moderated by:","Ignoring it","Support groups and relaxation techniques like imagery and yoga","Medication only","Avoiding the situation",1,"Support groups and relaxation techniques such as imagery and yoga.","L4 p.134","Non-pharmacological first."],
+["A strong positive support system:","Increases anxiety","Decreases anxiety","Has no effect","Delays learning",1,"Can decrease anxiety; lack of one can increase it.","L4 p.135","Social support buffers anxiety."],
+["Motivation is defined as:","Intelligence","A willingness to take action","Physical ability","Emotional stability",1,"A willingness to take action.","L4 p.136","Simple: willing to act."],
+["Frame of mind involves concern about:","Past only","Here and now versus the future","Future only","Abstract concepts",1,"Concern about the here and now versus the future.","L4 p.136","Immediate vs future concerns."],
+["Before higher order learning (Maslow):","Nothing needed","Physical and psychosocial needs must be met","Only physical needs","Only psychosocial needs",1,"Physical and psychosocial needs must be met before higher order learning.","L4 p.136","Hierarchy applies to learning."],
+["A teachable moment is:","Any time educator is available","Peak time for readiness from developmental tasks","A scheduled class","An exam period",1,"Peak time for readiness associated with developmental tasks.","L4 p.137","Optimal timing tied to development."],
+["Adults differ from children because adults:","Learn for learnings sake","Build on past experiences to solve real-life tasks","Desire pleasure from learning","Need constant supervision",1,"Build on meaningful past experiences, driven to solve real-life tasks.","L4 p.137","Practical, experience-based."],
+["Level of aspiration refers to:","Breathing capacity","How motivated someone is to achieve","Educational level","Career goals",1,"How motivated someone is to achieve, influenced by own goals.","L4 p.137","Ambition/motivation level."],
+["Cultural background assessment is important because:","All cultures are the same","It determines what illness means to the patient","Culture is irrelevant to learning","It replaces medical assessment",1,"Imperative to determine what illness means from patients cultural perspective.","L4 p.138","Illness meaning varies by culture."],
+["Language as part of culture:","Is never a barrier","May be a significant obstacle if educator and learner dont speak same language","Only affects writing","Only affects reading",1,"May prove a significant obstacle if educator and learner dont speak same language fluently.","L4 p.138","Language barrier is real."],
+["When languages differ, the educator should:","Speak louder","Use gestures only","Obtain a qualified interpreter","Skip the teaching",2,"Obtain services of a qualified interpreter.","L4 p.138","Professional interpretation needed."],
+["Internal locus of control means:","Patient relies on others","Patient driven from within, asks questions when needed","Patient is passive","Patient ignores advice",1,"Internal motivation: driven from within, asks questions when feeling need to know.","L4 p.138","Self-motivated learner."],
+["External locus of control means:","Patient driven from within","Patient relies on others to encourage learning","Patient is independent","Patient refuses help",1,"Relies on others to encourage learning; educator responsible for motivating.","L4 p.138","Needs external push."],
+["Knowledge readiness includes:","Only reading ability","Present knowledge base, cognitive ability, learning disabilities, learning style","Only test scores","Only IQ",1,"Present knowledge base, cognitive ability, learning disabilities, learning styles.","L4 p.138","Multiple knowledge factors."],
+["Teaching already-learned material risks:","Reinforcing learning","Boredom, lack of interest, or insulting the learner","Improving memory","Building confidence",1,"Risk of boredom, lack of interest, or insulting the learner producing resistance.","L4 p.138","Do not teach what they already know."],
+["Cognitive ability matching means:","Teach at highest level","Match objectives to learners cognitive ability","Teach at lowest level","Ignore cognitive differences",1,"Match level of behavioral objectives to cognitive ability of learner.","L4 p.138","Right level for right learner."],
+["Answering CPR questions on written test:","Guarantees clinical performance","Does not necessarily mean ability to perform CPR clinically","Is sufficient for certification","Replaces clinical practice",1,"Understanding on written test does not necessarily mean transferring knowledge to clinical setting.","L4 p.138","Knowing and doing are different."],
+["Cognitive impairment requires:","No special approach","Simple explanations, step-by-step instruction, frequent repetition","Only visual aids","Only group learning",1,"Simple explanations, step-by-step instruction with frequent repetition.","L4 p.138","Special approaches needed."],
+["Learning disabilities:","Indicate low intelligence","Are not necessarily indicative of intellectual abilities","Prevent all learning","Only affect reading",1,"Not necessarily indicative of intellectual abilities.","L4 p.139","Separate from intelligence."],
+["Low literacy learners:","Are rarely discouraged","Become easily discouraged unless educator recognizes special needs","Learn best from texts","Prefer independent study",1,"Easily discouraged unless educator recognizes their special needs.","L4 p.139","Need recognition and support."],
+["Three techniques to determine learning style:","Test, interview, observation","Observing learner, interview, using questionnaire","Only testing","Only asking",1,"Observing learner in action, interview, using instrument like questionnaire.","L4 p.140","Multiple methods for accuracy."],
+["Asking How do you learn best? is:","Useless","A valuable question yielding important information","Only for children","Unprofessional",1,"Can yield valuable information about learning preferences.","L4 p.140","Simple but powerful question."],
+["Chronic illness differs from acute because:","It is shorter","It has no time limits and is long-term","It requires no learning","It always impairs learning",1,"Chronic illness has no time limits and is of long-term duration.","L4 p.133","Acute = short, chronic = ongoing."],
+["Unlearning psychomotor steps occurs when:","Learning a new skill from scratch","Procedural steps of a long-performed task change","The skill is automated","The patient is motivated",1,"When procedural steps of a long-performed task change, learner must unlearn old steps.","L4 p.132","Changing established habits is hard."],
+["Risk-taking behavior education includes:","Forbidding all risks","Helping patients develop strategies to reduce risk associated with choices","Ignoring patient choices","Punishing risk-takers",1,"Helping patients develop strategies to reduce level of risk associated with their choices.","L4 p.136","Harm reduction approach."],
+["Worst-case scenario development helps:","Increase fear","Learner decide whether worst case is acceptable","Avoid all decisions","Speed up learning",1,"Learner develops worst-case, best-case, most-probable scenarios and decides acceptability.","L4 p.136","Informed risk assessment."],
+["Medical terminology may:","Always be understood","Be unfamiliar to many patients even when speaking same language","Only confuse doctors","Only affect written materials",1,"May be unfamiliar to many patients even when speaking same language.","L4 p.138","Plain language matters."],
+["Informing patient ahead of assessment:","Is unnecessary","Gives person advance notice to sort out thoughts and feelings","Increases anxiety","Wastes time",1,"Gives advance notice to sort out thoughts and feelings.","L4 p.126","Preparation aids assessment."],
+["Minimizing interruptions during assessment:","Is not important","Maximizes productivity","Increases stress","Should be avoided",1,"Maximizes productivity during planned assessment interviews.","L4 p.126","Focus = better assessment."],
+
+/* === L5: Behavioral Objectives & Teaching Plan (50) === */
+["Before selecting content or methods, educator must:","Choose a textbook","Decide what learner is expected to accomplish","Prepare the classroom","Write the exam",1,"Must first decide what the learner is expected to accomplish.","L5 p.424","Objectives come before content."],
+["Objectives are:","Long-term outcomes","Short-term, achieved at end of one or several teaching sessions","Same as goals","Only for teachers",1,"Short-term, achieved at end of one teaching session or shortly after several.","L5 p.426","Short-term, specific."],
+["An objective describes:","Teacher performance","Performance learners should exhibit to be considered competent","Course content","Teaching methods",1,"Performance learners should be able to exhibit before considered competent.","L5 p.426","Learner performance, not teacher."],
+["Subobjectives are:","Long-term goals","Specific short-term behaviors leading to achievement of primary objective","Same as goals","Evaluation tools",1,"Specific statements of short-term behaviors leading to primary objective achievement.","L5 p.426","Stepping stones to main objective."],
+["Instructional objectives describe:","Learner performance","Teaching activities, content areas and resources used","Evaluation methods","Course goals",1,"Describe teaching activities, specific content areas, and resources used.","L5 p.426","About teaching, not learning."],
+["Behavioral objectives describe:","Teaching activities","Precisely what learner will do following a learning situation","Course philosophy","Teacher qualifications",1,"Precisely what the learner will be able to do following a learning situation.","L5 p.426","Learner-focused, precise."],
+["A goal is:","Short-term and specific","The final outcome achieved at end of teaching and learning process","A daily task","An assessment method",1,"Final outcome to be achieved at end of teaching and learning process.","L5 p.426","The destination."],
+["Goals and objectives differ by:","Nothing, they are the same","Their relationship to time and level of specificity","Their length only","Their author only",1,"Differentiated by relationship to time and level of specificity.","L5 p.427","Time + specificity."],
+["SMART goals should be:","Simple, Meaningful, Accurate, Relevant, Timely","Specific, Measurable, Achievable, Relevant, Timescale","Standard, Measurable, Ambitious, Realistic, Targeted","Specific, Measurable, Attainable, Reliable, Tested",1,"Specific, Measurable, Achievable, Relevant, Timescale.","L5 p.393","Can you measure it? Realistic? Deadline?"],
+["ABCD rule for behavioral objectives:","Assess, Build, Create, Design","Audience, Behavior, Condition, Degree","Analyze, Base, Check, Decide","Approach, Behavior, Content, Delivery",1,"Audience (who), Behavior (what), Condition (circumstance), Degree (how well).","L5 p.428","Who, what, how, how well."],
+["Well-written behavioral objectives help:","Only the teacher","Learners understand expectations and teachers measure progress","Only evaluators","Only administrators",1,"Give learners clear statements about expectations and help teachers measure progress.","L5 p.428","Clear expectations + measurable progress."],
+["Three characteristics of meaningful objectives:","Vague, general, broad","Precise, clear, very specific with instructional intent","Long, detailed, complex","Simple, short, easy",1,"Precise, clear, very specific with teachers instructional intent.","L5 p.428","Precision is key."],
+["The three key questions for objectives:","Who, when, where","What should learner do, under which conditions, how well","Why, how, when","What, where, who",1,"What should learner do? Under which conditions? How well?","L5 p.428","Plus: Who (fourth component)."],
+["Fourth component of behavioral objective:","When","Who the learner is","Why","Where",1,"Who - to guarantee the objective is learner-centered.","L5 p.428","Must identify the learner."],
+["Performance verbs should be:","Vague and general","Precise action words open to few interpretations","Complex academic terms","Emotional words",1,"Precise action words or verbs open to few interpretations.","L5 p.430","Observable and measurable."],
+["Examples of performance verbs:","Understand, know, appreciate","List, write, state, walk","Feel, believe, think","Guess, assume, hope",1,"List, write, state, walk are directly observable.","L5 p.430","Can you see/hear it?"],
+["Invisible performance examples:","Run, jump, write","Identify, solve, recall, recognize","Shout, sing, draw","Cook, clean, build",1,"Identify, solve, recall, recognize are invisible but still measurable.","L5 p.430","Not directly visible but still measurable."],
+["Most frequent mistake in writing objectives:","Being too specific","Describing what teacher does rather than what learner does","Using too many words","Writing too few",1,"Describing what teacher does rather than what learner is expected to do.","L5 p.431","Focus on LEARNER, not teacher."],
+["Including more than one behavior in objective is:","Recommended","A mistake - avoid using and to connect two verbs","Acceptable for advanced learners","Required for complex skills",1,"A mistake - avoid using and to connect two verbs.","L5 p.431","One behavior per objective."],
+["Forgetting to identify all four components is:","Acceptable","A common mistake","Recommended","Only for beginners",1,"A common mistake - forgetting condition, performance, criterion, and who.","L5 p.431","All four are needed."],
+["Using vague terms like understand is:","Recommended","A mistake - open to many interpretations, hard to measure","Acceptable for goals","Only wrong for objectives",1,"Terms open to many interpretations, not action oriented, difficult to measure.","L5 p.431","Avoid vague verbs."],
+["Taxonomy system helps teachers:","Avoid planning","Make appropriate instructional decisions and help learners understand expectations","Grade more easily","Write longer exams",1,"Help teachers make appropriate instructional decisions and learners understand expectations.","L5 p.424","Decision-making tool."],
+["Blooms taxonomy categorizes by:","Age group only","Hierarchy of behaviors based on type and complexity","Subject matter only","Time required only",1,"Hierarchy of behaviors based on type, complexity, relevance and sequencing.","L5 p.425","Simple to complex hierarchy."],
+["Three domains of Blooms taxonomy:","Knowledge, skill, attitude","Cognitive, affective, psychomotor","Reading, writing, arithmetic","Thinking, feeling, doing",1,"Cognitive (thinking), affective (feeling), psychomotor (doing).","L5 p.432","Same three domains from L3."],
+["Cognitive domain is known as:","Feeling domain","Thinking domain","Doing domain","Social domain",1,"The thinking domain - intellectual abilities and thinking processes.","L5 p.433","Cognition = thinking."],
+["Cognitive domain teaching methods include:","Only role play","Lecture, group discussion, one-to-one instruction, self-instruction","Only demonstration","Only simulation",1,"Lecture, group discussion, one-to-one instruction, self-instruction activities.","L5 p.433","Traditional and self-directed methods."],
+["Spacing effect means:","Learning all at once is better","Learning distributed over sessions leads to better memory than single session","Spacing reduces retention","Only applies to children",1,"Learning distributed over several sessions leads to better memory than single session.","L5 p.435","Distributed > massed practice."],
+["Massed practice is:","Learning over time","Learning all at once on one day - less effective","Distributed learning","Most effective method",1,"Learning all at once on one day - much less effective for remembering facts.","L5 p.435","Cramming is less effective."],
+["Distributed practice is:","Learning all at once","Learning over successive periods of time - more effective","Only for exams","Only for children",1,"Learning over successive periods of time - more effective for remembering.","L5 p.435","Spaced learning wins."],
+["Affective domain is known as:","Thinking domain","Feeling domain","Doing domain","Social domain",1,"The feeling domain - emotions, interests, beliefs, attitudes, values.","L5 p.438","Affect = feelings."],
+["Affective domain teaching methods include:","Only lecture","Role model, role play, simulation, gaming, questioning, case studies, group discussion","Only demonstration","Only reading",1,"Role model, role play, simulation, gaming, questioning, case studies, group discussion.","L5 p.438","Interactive and experiential."],
+["Psychomotor domain is known as:","Thinking domain","Feeling domain","Skills domain","Social domain",2,"The skills domain - fine and gross motor abilities.","L5 p.442","Psychomotor = physical skills."],
+["Psychomotor learning requires:","Only physical ability","Integration of both cognitive and affective learning","Only reading about skills","Only watching demonstrations",1,"Integration of both cognitive and affective learning is required.","L5 p.442","Think + feel before doing."],
+["Psychomotor teaching methods include:","Only lecture","Demonstration, return demonstration, simulation, self-instruction","Only group discussion","Only case studies",1,"Demonstration, return demonstration, simulation, self-instruction.","L5 p.442","Show, practice, simulate."],
+["Teaching plan is a:","Suggestion","Blueprint to achieve goal and objectives","Option","Guideline only",1,"A blueprint to achieve the goal and objectives developed.","L5 p.444","Structured plan."],
+["Teaching plan should indicate:","Only content","Purpose, content, methods, tools, timing and evaluation","Only methods","Only evaluation",1,"Purpose, content, methods, tools, timing and evaluation of instruction.","L5 p.444","All elements connected."],
+["Three major reasons for teaching plans:","Documentation only","Direct teacher to relationships, communicate what is taught, legally document individual plan","Save time only","Satisfy administration only",1,"Direct attention to relationships, communicate in writing, legally document individual plan.","L5 p.444","Relationships, communication, legal."],
+["Eight elements of teaching plan:","Random items","Purpose, goal, objectives, content, methods, time, resources, evaluation","Only goals and objectives","Only methods and content",1,"Purpose, goal, objectives, content outline, methods, time, resources, evaluation.","L5 p.444","Eight-part structure."],
+["Learning contract is:","A legal document for employment","Written or verbal agreement between teacher and learner specifying activities","A medical consent form","A course registration form",1,"Written or verbal agreement specifying teaching and learning activities within a timeframe.","L5 p.448","Mutual agreement."],
+["Learning contract components:","Only content","Mutual goals, plan of action, evaluation, and time frame","Only evaluation","Only time frame",1,"Content (mutual goals), performance (plan of action), evaluation, and time frame.","L5 p.448","Goals, action, evaluation, time."],
+["Plan of action in learning contract should include:","Only what","Who, what, when, where and how","Only when","Only how",1,"Who, what, when, where and how of the learning process.","L5 p.448","5 Ws plus how."],
+["Heart failure goal example addresses changes in:","Only medication","Diet, medications, exercise, and fluid monitoring","Only exercise","Only diet",1,"Specific objectives related to diet, medications, exercise, and fluid monitoring.","L5 p.427","Multiple behavior changes."],
+["Example objective: After 20-min teaching session, Mrs. Smith will identify three stress techniques. The condition is:","Mrs. Smith","Identify three techniques","After 20-minute teaching session on relaxation techniques","Three distinct techniques",2,"After 20-minute teaching session on relaxation techniques is the condition.","L5 p.429","Under which circumstance?"],
+["In the ABCD example, the degree is:","Mrs. Smith","Identify","After 20-minute session","Three distinct techniques",3,"Three distinct techniques is the degree (how well/how much).","L5 p.429","How well must they perform?"],
+["In the ABCD example, the audience is:","After 20-minute session","Identify","Mrs. Smith","Three techniques",2,"Mrs. Smith is the audience (who).","L5 p.429","Who is the learner?"],
+["In the ABCD example, the behavior is:","After 20-minute session","Identify","Mrs. Smith","Three techniques",1,"Identify is the behavior (what).","L5 p.429","What will they do?"],
+["Taxonomy sequencing goes from:","Complex to simple","Simple to most complex","Random order","Only alphabetical",1,"Sequencing from simple to most complex.","L5 p.425","Build up progressively."],
+["Psychomotor skills once acquired are:","Quickly forgotten","Usually retained better and longer than other domains","Only retained short-term","Not measurable",1,"Usually retained better and longer than learning in other domains.","L5 p.432","Physical memory is strong."],
+["Learning contracts can be:","Only written","Written (formal) or verbal (informal)","Only verbal","Only between doctors and patients",1,"Written (formal) or verbal (informal) agreement.","L5 p.448","Flexible format."],
+["Instructional materials for psychomotor domain include:","Only textbooks","Videos, audiotapes, models, diagrams, posters","Only lectures","Only computers",1,"Videos (DVDs), audiotapes (CDs), models, diagrams, and posters.","L5 p.442","Visual and hands-on tools."],
+["Bloom taxonomy was devised in:","21st century","20th century by noted educators and education psychologists","19th century","Ancient Greece",1,"20th century by noted educators and education psychologists.","L5 p.424","Mid-1900s educational innovation."],
+["Identification of needs is prerequisite to:","Writing exams","Formulating behavioral objectives","Hiring teachers","Buying equipment",1,"Prerequisite to formulating behavioral objectives that serve as a road map.","L5 p.424","Needs first, then objectives."],
+["Behavioral objectives serve as:","Obstacles","A road map to guide planning, implementation and evaluation","Distractions","Optional extras",1,"A road map to guide subsequent planning, implementation and evaluation.","L5 p.424","Navigation tool for the process."],
+["Affective domain involves:","Only happy feelings","Increasing internalization of emotions, interests, beliefs, attitudes, values","Only negative emotions","Only physical sensations",1,"Increasing internalization or commitment to feelings expressed as emotions, interests, beliefs, attitudes, values.","L5 p.438","Deepening commitment over time."],
+["Cognitive learning requires:","No practice","Understanding before effectively applying in other domains","Only memorization","Only reading",1,"Cognitive understanding generally necessary before applying in other domains.","L5 p.433","Foundation before application."]
+];
+
+/* =================== STATE =================== */
+let state={
+  questions:[],current:0,answers:{},flags:new Set(),skips:new Set(),
+  mode:'easy',timerTotal:0,timerLeft:0,timerInterval:null,
+  timerSize:'small',shuffle:'none',splitOpen:true,emoji:'🎉',
+  theme:'default',started:false,ended:false,reviewFilter:'all'
+};
+
+/* =================== EMOJIS =================== */
+const EMOJIS=['🎉','🌟','💯','🔥','✨','🏆','🎯','💪','🚀','⭐','👑','💫'];
+
+/* =================== INIT =================== */
+(function init(){
+  const row=document.getElementById('emojiRow');
+  EMOJIS.forEach((e,i)=>{
+    const b=document.createElement('div');
+    b.className='emoji-btn'+(i===0?' active':'');
+    b.textContent=e;
+    b.onclick=()=>{row.querySelectorAll('.emoji-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.emoji=e};
+    row.appendChild(b);
+  });
+  document.getElementById('cfgTheme').onchange=function(){state.theme=this.value;document.body.setAttribute('data-theme',this.value)};
+  if(window.innerWidth<=900){state.splitOpen=false}
+})();
+
+/* =================== UTILITIES =================== */
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function toast(msg,type='success'){const c=document.getElementById('toastContainer');const t=document.createElement('div');t.className='toast toast-'+type;t.innerHTML=msg;c.appendChild(t);setTimeout(()=>t.remove(),3000)}
+
+/* =================== CONFETTI =================== */
+const cCanvas=document.getElementById('confettiCanvas');const cCtx=cCanvas.getContext('2d');
+function resizeCanvas(){cCanvas.width=window.innerWidth;cCanvas.height=window.innerHeight}
+window.addEventListener('resize',resizeCanvas);resizeCanvas();
+let confettiParts=[];let confettiAnim=null;
+function launchConfetti(){
+  confettiParts=[];const colors=['#10b981','#34d399','#f59e0b','#f97316','#6366f1','#ec4899','#06b6d4','#fff'];
+  for(let i=0;i<120;i++){confettiParts.push({x:Math.random()*cCanvas.width,y:Math.random()*cCanvas.height*-1,w:Math.random()*10+5,h:Math.random()*6+3,color:colors[Math.floor(Math.random()*colors.length)],vy:Math.random()*3+2,vx:(Math.random()-0.5)*2,rot:Math.random()*360,vr:Math.random()*10-5})}
+  if(confettiAnim)cancelAnimationFrame(confettiAnim);
+  animateConfetti();
+}
+function animateConfetti(){
+  cCtx.clearRect(0,0,cCanvas.width,cCanvas.height);
+  let alive=false;
+  confettiParts.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.rot+=p.vr;if(p.y<cCanvas.height+20){alive=true;cCtx.save();cCtx.translate(p.x,p.y);cCtx.rotate(p.rot*Math.PI/180);cCtx.fillStyle=p.color;cCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cCtx.restore()}});
+  if(alive)confettiAnim=requestAnimationFrame(animateConfetti);else{cCtx.clearRect(0,0,cCanvas.width,cCanvas.height);confettiAnim=null}
+}
+
+/* =================== START QUIZ =================== */
+function startQuiz(){
+  const lec=document.getElementById('cfgLecture').value;
+  state.mode=document.getElementById('cfgMode').value;
+  state.timerTotal=parseInt(document.getElementById('cfgTimer').value)*60;
+  state.timerSize=document.getElementById('cfgTimerSize').value;
+  state.shuffle=document.getElementById('cfgShuffle').value;
+  state.theme=document.getElementById('cfgTheme').value;
+  document.body.setAttribute('data-theme',state.theme);
+  state.splitOpen=window.innerWidth>900;
+  state.current=0;state.answers={};state.flags=new Set();state.skips=new Set();state.started=true;state.ended=false;
+
+  let pool=lec==='all'?[...DB]:DB.filter((_,i)=>Math.floor(i/50)===parseInt(lec));
+  if(state.shuffle==='questions'||state.shuffle==='both')pool=shuffle(pool);
+  if(state.shuffle==='answers'||state.shuffle==='both'){
+    pool=pool.map(q=>{
+      const opts=[q[1],q[2],q[3],q[4]];
+      const correctText=opts[q[5]];
+      const shuffled=shuffle(opts);
+      const newIdx=shuffled.indexOf(correctText);
+      return[q[0],shuffled[0],shuffled[1],shuffled[2],shuffled[3],newIdx,q[6],q[7],q[8]];
+    });
+  }
+  state.questions=pool;
+  state.timerLeft=state.timerTotal;
+  document.getElementById('sidePanel').classList.toggle('collapsed',!state.splitOpen);
+  showPage('quizPage');
+  buildGrid();renderQuestion();startTimer();updateStats();
+}
+
+/* =================== TIMER =================== */
+function startTimer(){
+  if(state.timerInterval)clearInterval(state.timerInterval);
+  updateTimerDisplay();
+  if(state.timerTotal>0){state.timerInterval=setInterval(()=>{state.timerLeft--;updateTimerDisplay();if(state.timerLeft<=0){clearInterval(state.timerInterval);toast('Time is up!','error');endExam()}},1000)}
+}
+function updateTimerDisplay(){
+  const el=document.getElementById('timerDisplay');
+  const txt=document.getElementById('timerText');
+  if(state.timerTotal===0){el.style.display='none';return}
+  el.style.display='flex';
+  el.className='timer'+(state.timerSize==='big'?' big':'')+(state.timerLeft<=30&&state.timerLeft>10?' warning':'')+(state.timerLeft<=10?' danger':'');
+  const m=Math.floor(Math.max(0,state.timerLeft)/60);const s=Math.max(0,state.timerLeft)%60;
+  txt.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+/* =================== GRID =================== */
+function buildGrid(){
+  const g=document.getElementById('qGrid');g.innerHTML='';
+  state.questions.forEach((_,i)=>{const b=document.createElement('button');b.className='q-grid-btn';b.textContent=i+1;b.onclick=()=>goTo(i);b.setAttribute('aria-label','Go to question '+(i+1));g.appendChild(b)});
+  updateGrid();
+}
+function updateGrid(){
+  const btns=document.querySelectorAll('.q-grid-btn');
+  btns.forEach((b,i)=>{
+    b.className='q-grid-btn';
+    if(i===state.current)b.classList.add('current');
+    if(state.answers[i]!==undefined){
+      b.classList.add(state.answers[i]?'answered':'wrong-q');
+      if(state.flags.has(i))b.classList.add('flagged');
+    }else if(state.skips.has(i)){b.classList.add('skipped')}
+    else if(state.flags.has(i)){b.classList.add('flagged')}
+  });
+}
+
+/* =================== RENDER QUESTION =================== */
+function renderQuestion(){
+  const q=state.questions[state.current];if(!q)return;
+  const total=state.questions.length;
+  document.getElementById('qCounter').textContent=(state.current+1)+' / '+total;
+  document.getElementById('btnPrev').disabled=state.current===0;
+  document.getElementById('btnNext').textContent=state.current===total-1?'Finish':'Next ';
+  if(state.current===total-1)document.getElementById('btnNext').innerHTML='Finish <i class="fas fa-check"></i>';
+  else document.getElementById('btnNext').innerHTML='Next <i class="fas fa-chevron-right"></i>';
+
+  const lecIdx=Math.floor(DB.indexOf(q)/50);
+  const lecNames=['L1: Overview','L2: HP Practice','L3: HE Practice','L4: Determinants','L5: Objectives'];
+  const lecSrc=q[7]||'';
+  document.getElementById('qMeta').innerHTML=
+    '<span class="badge badge-accent">Q'+(state.current+1)+'</span>'+
+    '<span class="badge badge-warn">'+lecNames[lecIdx]+'</span>'+
+    '<span class="badge" style="background:var(--bg2);color:var(--fg2)">'+lecSrc+'</span>'+
+    (state.flags.has(state.current)?'<span class="badge badge-flag"><i class="fas fa-flag"></i> Flagged</span>':'')+
+    (state.skips.has(state.current)?'<span class="badge badge-skip"><i class="fas fa-forward"></i> Skipped</span>':'');
+
+  document.getElementById('qText').textContent=q[0];
+  const letters=['A','B','C','D'];
+  const ol=document.getElementById('optionsList');ol.innerHTML='';
+  letters.forEach((l,i)=>{
+    const btn=document.createElement('button');btn.className='option-btn';
+    btn.innerHTML='<span class="opt-letter">'+l+'</span><span>'+q[i+1]+'</span>';
+    btn.setAttribute('aria-label','Option '+l);
+    if(state.answers[state.current]!==undefined){btn.classList.add('disabled');if(i===q[5])btn.classList.add('correct');if(state.answers[state.current]===false&&i===state.answers[state.current+'_sel'])btn.classList.add('wrong')}
+    else{btn.onclick=()=>selectAnswer(i)}
+    ol.appendChild(btn);
+  });
+
+  const extra=document.getElementById('extraInfo');extra.innerHTML='';
+  if(state.answers[state.current]!==undefined){
+    const r=document.createElement('div');r.className='rationale-box';
+    r.innerHTML='<strong><i class="fas fa-check-circle"></i> Rationale:</strong> '+q[6];extra.appendChild(r);
+  }
+  if(state.mode==='easy'&&state.answers[state.current]===undefined){
+    const h=document.createElement('div');h.className='hint-box';
+    h.innerHTML='<i class="fas fa-lightbulb"></i> <strong>Hint:</strong> '+q[8];extra.appendChild(h);
+  }
+
+  document.getElementById('btnFlag').classList.toggle('active',state.flags.has(state.current));
+  document.getElementById('btnHint').style.display=(state.mode==='comprehensive'&&state.answers[state.current]===undefined)?'inline-flex':'none';
+  updateGrid();updateStats();
+}
+
+/* =================== SELECT ANSWER =================== */
+function selectAnswer(idx){
+  if(state.answers[state.current]!==undefined)return;
+  const q=state.questions[state.current];
+  const correct=idx===q[5];
+  state.answers[state.current]=correct;
+  if(!correct)state.answers[state.current+'_sel']=idx;
+  state.skips.delete(state.current);
+  renderQuestion();
+  if(correct){launchConfetti();toast(state.emoji+' Correct!','success')}
+  else{toast('<i class="fas fa-times-circle"></i> Incorrect','error')}
+}
+
+/* =================== NAVIGATION =================== */
+function nextQuestion(){if(state.current<state.questions.length-1){state.current++;renderQuestion();window.scrollTo(0,0)}else{endExam()}}
+function prevQuestion(){if(state.current>0){state.current--;renderQuestion();window.scrollTo(0,0)}}
+function goTo(i){state.current=i;renderQuestion();window.scrollTo(0,0)}
+
+/* =================== HINT =================== */
+function showHint(){
+  const q=state.questions[state.current];
+  if(state.answers[state.current]!==undefined)return;
+  const extra=document.getElementById('extraInfo');
+  if(extra.querySelector('.hint-box'))return;
+  const h=document.createElement('div');h.className='hint-box';
+  h.innerHTML='<i class="fas fa-lightbulb"></i> <strong>Hint:</strong> '+q[8];extra.appendChild(h);
+}
+
+/* =================== FLAG =================== */
+function toggleFlag(){
+  if(state.flags.has(state.current)){state.flags.delete(state.current);toast('Flag removed','info')}
+  else{state.flags.add(state.current);toast('<i class="fas fa-flag"></i> Question flagged','info')}
+  renderQuestion();
+}
+
+/* =================== SKIP =================== */
+function skipQuestion(){
+  if(state.answers[state.current]!==undefined){nextQuestion();return}
+  state.skips.add(state.current);toast('<i class="fas fa-forward"></i> Question skipped','info');
+  nextQuestion();
+}
+
+/* =================== SPLIT =================== */
+function toggleSplit(){
+  state.splitOpen=!state.splitOpen;
+  document.getElementById('sidePanel').classList.toggle('collapsed',!state.splitOpen);
+  document.getElementById('btnSplit').classList.toggle('active',state.splitOpen);
+}
+
+/* =================== MOBILE PANEL =================== */
+function toggleMobilePanel(){
+  const p=document.getElementById('sidePanel');
+  p.classList.toggle('mobile-open');
+}
+
+/* =================== QUICK REVIEW =================== */
+function quickReview(){
+  const q=state.questions[state.current];
+  const unanswered=state.questions.length-Object.keys(state.answers).filter(k=>!k.endsWith('_sel')).length;
+  const wrongCount=Object.values(state.answers).filter(v=>v===false).length;
+  const flagCount=state.flags.size;
+  toast(state.emoji+' '+Object.keys(state.answers).filter(k=>!k.endsWith('_sel')).length+' answered | '+wrongCount+' wrong | '+flagCount+' flagged | '+unanswered+' remaining','info');
+}
+
+/* =================== STATS =================== */
+function updateStats(){
+  const answered=Object.keys(state.answers).filter(k=>!k.endsWith('_sel')).length;
+  const correct=Object.values(state.answers).filter(v=>v===true).length;
+  const wrong=Object.values(state.answers).filter(v=>v===false).length;
+  const skipped=state.skips.size;
+  document.getElementById('statCorrect').textContent=correct;
+  document.getElementById('statWrong').textContent=wrong;
+  document.getElementById('statSkipped').textContent=skipped;
+  document.getElementById('statFlagged').textContent=state.flags.size;
+}
+
+/* =================== END EXAM =================== */
+function openEndModal(){
+  const answered=Object.keys(state.answers).filter(k=>!k.endsWith('_sel')).length;
+  const remaining=state.questions.length-answered;
+  document.getElementById('modalIcon').textContent=remaining>0?'⚠️':'✅';
+  document.getElementById('modalTitle').textContent=remaining>0?'End Exam?':'Submit Exam?';
+  document.getElementById('modalText').textContent=remaining>0?'You have '+remaining+' unanswered question(s). Are you sure?':'All questions answered. Ready to submit?';
+  document.getElementById('endModal').classList.add('active');
+}
+function closeEndModal(){document.getElementById('endModal').classList.remove('active')}
+function confirmEndExam(){closeEndModal();endExam()}
+
+function endExam(){
+  if(state.timerInterval)clearInterval(state.timerInterval);
+  state.ended=true;
+  showReviewPage();
+}
+
+/* =================== REVIEW PAGE =================== */
+function showReviewPage(){
+  showPage('reviewPage');
+  const answered=Object.keys(state.answers).filter(k=>!k.endsWith('_sel')).length;
+  const correct=Object.values(state.answers).filter(v=>v===true).length;
+  const wrong=Object.values(state.answers).filter(v=>v===false).length;
+  const skipped=state.skips.size;
+  const total=state.questions.length;
+  const pct=Math.round((correct/total)*100);
+
+  document.getElementById('finalScore').textContent=pct+'%';
+  document.getElementById('finalLabel').textContent=pct>=80?'Excellent Performance!':pct>=60?'Good Job!':pct>=40?'Keep Practicing!':'Needs Improvement';
+  document.getElementById('btnRetry').style.display=wrong>0?'inline-flex':'none';
+
+  document.getElementById('resultsStats').innerHTML=
+    '<div class="results-stat"><div class="num" style="color:var(--accent)">'+correct+'</div><div class="lbl">Correct</div></div>'+
+    '<div class="results-stat"><div class="num" style="color:var(--wrong)">'+wrong+'</div><div class="lbl">Wrong</div></div>'+
+    '<div class="results-stat"><div class="num" style="color:var(--skip)">'+skipped+'</div><div class="lbl">Skipped</div></div>'+
+    '<div class="results-stat"><div class="num" style="color:var(--flag)">'+state.flags.size+'</div><div class="lbl">Flagged</div></div>'+
+    '<div class="results-stat"><div class="num">'+answered+'/'+total+'</div><div class="lbl">Attempted</div></div>';
+
+  state.reviewFilter='all';
+  renderReviewList('all');
+}
+
+function filterReview(filter,btn){
+  state.reviewFilter=filter;
+  document.querySelectorAll('#filterRow .btn').forEach(b=>{b.className='btn btn-sm btn-secondary'});
+  if(btn)btn.className='btn btn-sm btn-primary';
+  renderReviewList(filter);
+}
+
+function renderReviewList(filter){
+  const list=document.getElementById('reviewList');list.innerHTML='';
+  const letters=['A','B','C','D'];
+  state.questions.forEach((q,i)=>{
+    const isCorrect=state.answers[i]===true;
+    const isWrong=state.answers[i]===false;
+    const isSkipped=state.skips.has(i)&&state.answers[i]===undefined;
+    const isFlagged=state.flags.has(i);
+    const isUnanswered=state.answers[i]===undefined&&!isSkipped;
+
+    if(filter==='wrong'&&!isWrong)return;
+    if(filter==='flagged'&&!isFlagged)return;
+    if(filter==='skipped'&&!isSkipped)return;
+
+    const item=document.createElement('div');item.className='review-item';
+    const statusColor=isCorrect?'var(--accent)':isWrong?'var(--wrong)':isSkipped?'var(--skip)':'var(--fg2)';
+    const statusText=isCorrect?'Correct':isWrong?'Wrong':isSkipped?'Skipped':'Unanswered';
+    const statusBg=isCorrect?'var(--accentBg)':isWrong?'var(--wrongBg)':isSkipped?'var(--skipBg)':'var(--bg2)';
+
+    item.innerHTML=
+      '<div class="review-q-header" onclick="this.parentElement.classList.toggle(\'open\')">'+
+        '<div class="review-q-num" style="background:'+statusBg+';color:'+statusColor+'">'+(i+1)+'</div>'+
+        '<div class="review-q-text">'+q[0]+'</div>'+
+        '<span class="badge" style="background:'+statusBg+';color:'+statusColor+'">'+statusText+'</span>'+
+        '<i class="fas fa-chevron-down review-q-chevron"></i>'+
+      '</div>'+
+      '<div class="review-q-body">'+
+        q[1]?letters.map((l,j)=>{
+          let cls='';if(j===q[5])cls='correct';if(isWrong&&j===state.answers[i+'_sel']&&j!==q[5])cls='wrong';
+          return '<div class="review-opt '+cls+'"><span class="ro-letter">'+l+'</span>'+q[j+1]+'</div>';
+        }).join(''):'<p style="color:var(--fg2)">No answer recorded</p>'+
+        '<div class="rationale-box" style="margin-top:14px"><strong><i class="fas fa-check-circle"></i> Rationale:</strong> '+q[6]+'</div>'+
+        '<div style="margin-top:8px;font-size:.8rem;color:var(--fg2)">Source: '+q[7]+'</div>'+
+      '</div>';
+    list.appendChild(item);
+  });
+  if(list.children.length===0)list.innerHTML='<div class="card" style="text-align:center;padding:40px;color:var(--fg2)">No questions match this filter.</div>';
+}
+
+/* =================== RETRY WRONG =================== */
+function retryWrong(){
+  const wrongIndices=[];
+  Object.keys(state.answers).forEach(k=>{if(!k.endsWith('_sel')&&state.answers[k]===false)wrongIndices.push(parseInt(k))});
+  if(wrongIndices.length===0)return;
+  state.questions=wrongIndices.map(i=>state.questions[i]);
+  state.current=0;state.answers={};state.flags=new Set();state.skips=new Set();state.started=true;state.ended=false;
+  state.timerLeft=state.timerTotal;
+  showPage('quizPage');buildGrid();renderQuestion();startTimer();updateStats();
+  toast('Retrying '+wrongIndices.length+' wrong answers','info');
+}
+
+/* =================== GO HOME =================== */
+function goHome(){
+  if(state.timerInterval)clearInterval(state.timerInterval);
+  state.started=false;state.ended=false;
+  showPage('startPage');
+}
+
+/* =================== RESPONSIVE =================== */
+function checkMobile(){
+  const mobile=window.innerWidth<=900;
+  document.getElementById('btnMobile').style.display=mobile?'inline-flex':'none';
+  document.getElementById('btnSplit').style.display=mobile?'none':'inline-flex';
+}
+window.addEventListener('resize',checkMobile);checkMobile();
+
+/* =================== KEYBOARD NAV =================== */
+document.addEventListener('keydown',e=>{
+  if(!state.started||state.ended)return;
+  if(e.key==='1')selectAnswer(0);
+  if(e.key==='2')selectAnswer(1);
+  if(e.key==='3')selectAnswer(2);
+  if(e.key==='4')selectAnswer(3);
+  if(e.key==='ArrowRight')nextQuestion();
+  if(e.key==='ArrowLeft')prevQuestion();
+  if(e.key==='f'||e.key==='F')toggleFlag();
+  if(e.key==='s'||e.key==='S')skipQuestion();
+  if(e.key==='h'||e.key==='H')showHint();
+});
+</script>
+</body>
+</html>
